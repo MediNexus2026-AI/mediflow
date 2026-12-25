@@ -5,8 +5,6 @@
 **Programme:** ATF AI Challenge --- mPharma prescription-processing
 challenge\
 **Document:** 00 --- System Architecture\
-**Version:** 1.1 (Updated architecture baseline)\
-**Status:** Proposed baseline for team review\
 **Last updated:** 24 December 2026
 
 ------------------------------------------------------------------------
