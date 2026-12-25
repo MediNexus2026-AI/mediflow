@@ -1,86 +1,100 @@
+
+## 2. `docs/01-functional-requirements.md`
+
+```markdown
 # MediFlow – Functional Requirements
 
-**Project:** MediFlow  
 **Team:** MediNexus  
-**Stage:** 01 – Functional Requirements
+**Document:** 01 – Functional Requirements  
+**Version:** 2.0
 
-## 1. Purpose
-MediFlow will simplify prescription processing by extracting medicine information, checking catalogue availability and pricing, and generating quotations for staff verification.
+## 1. Authentication
 
-## 2. User Roles
+- Users can register, log in and log out.
+- Access is controlled by user roles.
+- Users can only access authorized information.
 
-- **Patient:** Creates an account, uploads prescriptions and views quotation status and verified quotations.
-- **Pharmacy Staff:** Reviews uncertain information, confirms medicine matches and verifies quotations.
-- **Administrator:** Manages staff accounts, medicine catalogue, inventory, pricing and system settings.
+## 2. Prescription Upload
 
-## 3. Core Functional Requirements
+- Patients can upload supported prescription images and documents.
+- Files are validated and securely stored.
+- Original documents are preserved for staff verification.
 
-### 3.1 Authentication
-- Users must be able to register, log in and log out.
-- Access must depend on assigned user roles.
-- Users must only access information they are authorized to view.
+## 3. Dual-Engine Processing
 
-### 3.2 Prescription Upload
-- Patients must be able to upload prescription images or supported documents.
-- Uploaded files must be stored securely.
+- OCR independently extracts prescription text.
+- Gemini independently interprets the original document.
+- Both outputs are converted into a common structured format.
+- The system compares medicine names and other required fields.
 
-### 3.3 OCR and AI Processing
-- OCR must extract visible text from uploaded prescriptions.
-- Gemini must interpret the extracted information and identify medicine details.
-- The system must detect missing, unclear or uncertain information.
-- Uncertain results must be sent for authorized staff review.
-- The AI must not invent missing information.
+## 4. Agreement Processing
 
-### 3.4 Medicine Matching
-- Extracted medicine information must be matched against the MediFlow medicine catalogue.
-- Uncertain or multiple possible matches must be flagged for staff review.
+When both engines agree and validation succeeds:
 
-### 3.5 Inventory and Pricing
-- The system must check medicine availability using its inventory records.
-- It must retrieve prices from its pricing records.
-- Unavailable items and missing prices must be clearly identified.
+- Use the agreed information for catalogue matching.
+- Retrieve inventory and pricing.
+- Generate a draft quotation for staff verification.
 
-### 3.6 Staff Review and Quotation
-- Authorized staff must be able to review uncertain prescription information and medicine matches.
-- Staff must be able to correct or confirm information.
-- The system must generate an itemized quotation.
-- Staff must verify the quotation before it is sent to the patient.
-- Previous quotations must retain the prices and item details used when they were created.
+## 5. Disagreement Processing
 
-### 3.7 Patient Quotation Access
-- Patients must be able to view their prescription processing status.
-- Patients must be able to view quotations verified by pharmacy staff.
+When the engines disagree or information is uncertain:
 
-### 3.8 Administration
-- Administrators must be able to manage medicine catalogue records.
-- Administrators must be able to update inventory and pricing.
-- Administrators must be able to manage authorized staff accounts.
+- Preserve both interpretations.
+- Process each interpretation separately.
+- Retrieve possible catalogue matches, inventory and pricing.
+- Display both results alongside the original document.
+- Send the case to the staff review queue.
 
-## 4. Security and Error Handling
+## 6. Medicine Matching
 
-- Patient records and uploaded files must be protected from unauthorized access.
-- API keys and sensitive credentials must remain on the backend.
-- Invalid uploads and processing failures must produce clear error messages.
-- Failed or uncertain AI results must not automatically become confirmed quotations.
-- Important staff actions must be recorded for accountability.
+- Match candidate medicine information against the catalogue.
+- Identify possible spelling variations.
+- Flag missing, ambiguous or multiple matches.
+- Never automatically confirm an uncertain medicine name.
 
-## 5. Acceptance Criteria
+## 7. Staff Review
 
-The MVP will be considered functionally complete when:
+- Staff can compare both readings with the original prescription.
+- Staff can select or correct the appropriate information.
+- Staff can resolve catalogue matching uncertainties.
+- Staff must verify the final quotation before patient access.
 
-1. Users can register, log in and access features according to their roles.
-2. Patients can upload supported prescription files.
-3. OCR and Gemini can process test prescriptions and return structured information.
-4. Uncertain results are correctly flagged for staff review.
-5. Medicine information can be matched against the catalogue.
-6. Inventory and pricing information can be retrieved.
-7. The system can generate itemized quotations.
-8. Staff can review and verify quotations.
+## 8. Inventory and Pricing
+
+- Retrieve availability from inventory records.
+- Retrieve prices from pricing records.
+- Clearly identify unavailable products and missing prices.
+- Preserve the item and price details used in previous quotations.
+
+## 9. Patient Access
+
+- Patients can track prescription request status.
+- Patients can view verified quotations.
+- Patients cannot access another patient's records.
+
+## 10. Administration
+
+- Administrators can manage authorized staff accounts.
+- Administrators can manage catalogue records, inventory and pricing.
+- Important administrative actions are recorded.
+
+## 11. Acceptance Criteria
+
+The MVP must demonstrate that:
+
+1. Users can authenticate and access authorized features.
+2. Patients can upload supported prescriptions.
+3. OCR and Gemini independently process the same document.
+4. The system compares their medicine-name readings and other fields.
+5. Agreed results proceed through catalogue, inventory and pricing checks.
+6. Disagreements produce two separate candidate-processing results.
+7. Staff can compare, select or correct the information.
+8. Staff can verify and release quotations.
 9. Patients can view their verified quotations.
-10. Unauthorized access and major processing failures are handled safely.
+10. Errors and unauthorized access are handled safely.
 
-## 6. Scope Limitations
+## 12. Scope Limitations
 
-- The MVP will operate independently using approved sample or synthetic data.
-- No direct integration with live mPharma or Bloom systems is included.
-- MediFlow will support administrative prescription processing and quotation generation, not independent clinical decisions or dispensing approval.
+- The MVP uses approved sample or synthetic data.
+- No live mPharma or Bloom integration.
+- MediFlow does not independently prescribe, diagnose or authorize dispensing.
