@@ -49,9 +49,6 @@ MediFlow aims to:
     is made available to the patient.
 9.  Record important actions and processing outcomes for traceability.
 
-MediFlow is an administrative support and quotation tool. It does not
-diagnose, prescribe, recommend treatment, change a prescription, or
-independently authorize dispensing.
 
 ## 3. Users and roles
 
