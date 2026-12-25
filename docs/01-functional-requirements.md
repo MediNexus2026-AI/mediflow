@@ -22,7 +22,6 @@ MediFlow will simplify prescription processing by extracting medicine informatio
 
 ### 3.2 Prescription Upload
 - Patients must be able to upload prescription images or supported documents.
-- The system must validate file type and size.
 - Uploaded files must be stored securely.
 
 ### 3.3 OCR and AI Processing
