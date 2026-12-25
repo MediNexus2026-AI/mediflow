@@ -1,9 +1,11 @@
 from fastapi import FastAPI
+from backend.app.config import APP_NAME, DEBUG
 
 app = FastAPI(
-    title="MediFlow API",
+    title=APP_NAME,
     description="Backend API for the MediFlow prescription processing platform.",
-    version="1.0.0"
+    version="1.0.0",
+    debug=DEBUG
 )
 
 
@@ -11,7 +13,8 @@ app = FastAPI(
 def home():
     return {
         "message": "Welcome to MediFlow API",
-        "status": "running"
+        "status": "running",
+        "environment": "development"
     }
 
 
