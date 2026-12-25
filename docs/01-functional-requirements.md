@@ -1,7 +1,6 @@
 
 ## 2. `docs/01-functional-requirements.md`
 
-```markdown
 # MediFlow – Functional Requirements
 
 **Team:** MediNexus  
