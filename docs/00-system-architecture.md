@@ -1,69 +1,64 @@
-# MediFlow — System Architecture
+# MediFlow – System Architecture
 
 **Team:** MediNexus  
 **Programme:** ATF AI Challenge  
-**Document:** 00 — System Architecture   
-**Date:** 24 December 2026
+**Status:** Proposed implementation architecture
 
 ## 1. Project Overview
 
-MediFlow is a standalone AI-powered prescription-processing and quotation platform designed to reduce the manual work involved in identifying requested medicines, checking availability and retrieving prices.
+MediFlow is a standalone prescription-processing and quotation platform. It uses OCR and Google Gemini to independently interpret prescription documents, compare results, check medicine catalogue records, inventory and pricing, and prepare quotations for staff verification.
 
-The MVP will use approved sample or simulated data. It will not integrate with live mPharma or Bloom systems.
+## 2. Technology Stack
 
-**Goal:** Work towards generating straightforward availability-and-pricing responses within two minutes. This target must be verified through testing.
+- **Frontend:** Next.js, TypeScript and Tailwind CSS.
+- **Backend:** Python and FastAPI.
+- **Database:** Supabase PostgreSQL.
+- **Authentication:** Supabase Auth.
+- **File Storage:** Supabase Storage.
+- **OCR:** Replaceable OCR engine.
+- **AI:** Google Gemini API.
+- **Hosting:** Vercel for frontend and a Python-compatible backend host.
 
-## 2. Main Objectives
+OCR and Gemini will only be accessed through the backend. API keys must never be exposed in the frontend.
 
-MediFlow will:
-
-1. Accept prescription images or supported documents.
-2. Extract text using OCR.
-3. Use Google Gemini to interpret prescription information.
-4. Identify unclear or uncertain information for staff review.
-5. Match confirmed medicine details against a local catalogue.
-6. Retrieve inventory and pricing information.
-7. Generate itemized quotations.
-8. Require authorized staff to verify quotations before patients receive them.
-9. Maintain records of important system activities.
-
-MediFlow supports administrative processing. It does not diagnose, prescribe, recommend treatment or independently authorize dispensing.
-
-## 3. User Roles
-
-| Role | Responsibilities |
-|---|---|
-| Patient | Submit prescriptions, track requests and view verified quotations. |
-| Authorized Staff | Review uncertain information, confirm medicine matches and verify quotations. |
-| Administrator | Manage staff accounts, medicine catalogue, inventory, pricing and system records. |
-
-Access will be controlled through role-based permissions.
-
-## 4. System Architecture
+## 3. System Architecture Diagram
 
 ```mermaid
 flowchart TD
-    P[Patient Interface] --> API[FastAPI Backend]
-    S[Staff Dashboard] --> API
-    A[Admin Dashboard] --> API
+    A[Patient uploads prescription] --> B[Backend validates and stores original file]
 
-    API --> AUTH[Authentication and Authorization]
-    API --> FILES[Secure File Storage]
-    FILES --> OCR[OCR Processing]
-    OCR --> AI[Gemini AI]
+    B --> C[OCR independently reads document]
+    B --> D[Gemini independently interprets original document]
 
-    AI --> VAL[Backend Validation]
-    VAL -->|Clear information| MATCH[Medicine Catalogue]
-    VAL -->|Uncertain information| REVIEW[Staff Review]
+    C --> E[Structured OCR result]
+    D --> F[Structured Gemini result]
 
-    REVIEW --> MATCH
-    MATCH --> INV[Inventory Lookup]
-    INV --> PRICE[Pricing Lookup]
-    PRICE --> QUOTE[Quotation Generation]
-    QUOTE --> VERIFY[Staff Verification]
+    E --> G[Comparison Engine]
+    F --> G
 
-    VERIFY -->|Approved| PATIENT[Patient Quotation]
-    VERIFY -->|Correction| REVIEW
+    G --> H{Do results agree and pass validation?}
 
-    API --> DB[(Supabase PostgreSQL)]
-    FILES --> STORAGE[(Supabase Storage)]
+    H -->|Yes| I[Use agreed information]
+    I --> J[Medicine catalogue matching]
+    J --> K[Inventory and pricing]
+    K --> L[Draft quotation]
+
+    H -->|No| M[Preserve both interpretations]
+    M --> N[Process OCR interpretation separately]
+    M --> O[Process Gemini interpretation separately]
+
+    N --> P[Possible catalogue matches]
+    O --> Q[Possible catalogue matches]
+
+    P --> R[Retrieve inventory and pricing]
+    Q --> S[Retrieve inventory and pricing]
+
+    R --> T[Staff review dashboard]
+    S --> T
+    L --> T
+
+    T --> U[Compare results with original prescription]
+    U --> V[Staff selects or corrects information]
+    V --> W[Final quotation]
+    W --> X[Authorized staff verification]
+    X --> Y[Patient views verified quotation]
