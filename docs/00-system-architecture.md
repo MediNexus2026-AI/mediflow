@@ -80,9 +80,6 @@ MediFlow aims to:
 -   Does not bypass the requirement for authorized quotation
     verification.
 
-Access must follow least-privilege principles. Administrative access
-does not automatically mean clinical authority.
-
 ## 4. High-level architecture
 
 ``` mermaid
