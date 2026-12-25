@@ -2,9 +2,7 @@
 
 **Team:** MediNexus  
 **Programme:** ATF AI Challenge  
-**Document:** 00 — System Architecture  
-**Version:** 1.2  
-**Status:** Proposed baseline for team review  
+**Document:** 00 — System Architecture   
 **Date:** 24 December 2026
 
 ## 1. Project Overview
