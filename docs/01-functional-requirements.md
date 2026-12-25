@@ -5,7 +5,6 @@
 
 **Team:** MediNexus  
 **Document:** 01 – Functional Requirements  
-**Version:** 2.0
 
 ## 1. Authentication
 
